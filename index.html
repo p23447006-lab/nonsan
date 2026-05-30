@@ -3,575 +3,515 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>알딸딸 | 붉고 달콤한 취향의 시작</title>
+    <title>LOOT ARCADE : 현실에서 획득하는 희귀 굿즈</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@latest/neodgm/style.css">
     <style>
         :root {
-            --bg-main: #1A161A;
-            --bg-sub: #2D2327;
-            --text-main: #F2F2F2;
-            --text-muted: #B3B3B3;
-            --accent: #FF3366; /* 붉은 포인트 컬러 */
-            --accent-dark: #8C0327;
-            --gold: #D9A036;
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ea;
+            --neon-green: #39ff14;
+            --neon-orange: #ff9d00;
+            --bg-color: #0b0b1a;
+            --panel-bg: rgba(11, 11, 26, 0.9);
         }
 
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: 'NeoDunggeunmo', monospace;
         }
 
         body {
-            background: radial-gradient(circle at 50% 15%, #3B2A45 0%, var(--bg-main) 50%, #0c0a0c 100%);
-            background-attachment: fixed;
-            color: var(--text-main);
-            line-height: 1.6;
-            min-height: 100vh;
+            background-color: var(--bg-color);
+            color: #fff;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            overflow-x: hidden;
         }
 
-        header {
-            background-color: rgba(26, 22, 26, 0.85);
-            backdrop-filter: blur(10px);
-            padding: 1rem 5%;
+        /* 내비게이션 */
+        nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(217, 160, 54, 0.2);
+            padding: 20px 40px;
+            border-bottom: 3px solid var(--neon-blue);
+            background: var(--panel-bg);
+            box-shadow: 0 0 15px var(--neon-blue);
             position: sticky;
             top: 0;
             z-index: 100;
         }
 
-        .logo-img {
-            height: 60px;
-            object-fit: contain;
+        .logo {
+            font-size: 28px;
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
         }
 
-        .hero {
-            text-align: center;
-            padding: 6rem 5%;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            color: var(--text-main);
-            font-weight: 700;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-            line-height: 1.4;
-        }
-
-        .hero h1 span { color: var(--accent); }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            margin-bottom: 3rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            word-break: keep-all;
-            line-height: 1.8;
-            background-color: rgba(26, 22, 26, 0.7);
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .cta-btn {
-            background-color: var(--accent-dark);
+        .nav-links a {
             color: #fff;
-            border: 1px solid var(--accent);
-            padding: 1rem 2.5rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(140, 3, 39, 0.6);
-        }
-
-        .cta-btn:hover {
-            background-color: var(--accent);
-            box-shadow: 0 4px 25px rgba(255, 51, 102, 0.8);
-            transform: translateY(-2px);
-        }
-
-        /* --- 논산 딸기 농장 카드 갤러리 섹션 --- */
-        .farm-gallery {
-            padding: 4rem 5%;
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .farm-gallery > h2 {
-            font-size: 2rem;
-            color: var(--text-main);
-            margin-bottom: 2.5rem;
-            text-shadow: 0 0 10px rgba(255, 51, 102, 0.4);
-        }
-
-        .farm-grid {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .farm-card {
-            background-color: #ffffff; /* 요청한 흰색 카드 */
-            color: #1a161a; /* 어두운 텍스트로 가독성 확보 */
-            padding: 2rem 1.5rem;
-            border-radius: 12px;
-            flex: 1;
-            min-width: 300px;
-            text-align: left;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6); /* 그림자 효과 */
-            border: 2px solid transparent; /* 기본 테두리 투명 */
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .farm-card:hover {
-            border-color: #ff0000; /* 호버 시 테두리 빨강 강조 */
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.2);
-        }
-
-        .farm-card h3 {
-            color: var(--accent-dark);
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-            border-bottom: 2px solid rgba(140, 3, 39, 0.2);
-            padding-bottom: 0.8rem;
-        }
-
-        .farm-card p {
-            font-size: 0.95rem;
-            margin-bottom: 0.6rem;
-            color: #333;
-        }
-
-        .farm-card strong {
-            color: #000;
-        }
-
-        .book-btn {
-            margin-top: 1.5rem;
-            width: 100%;
-            background-color: var(--bg-sub);
-            color: var(--text-main);
-            border: 1px solid var(--bg-sub);
-            padding: 0.8rem;
-            font-size: 1rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .farm-card:hover .book-btn {
-            background-color: var(--accent);
-            border-color: var(--accent);
-            color: #fff;
-        }
-
-        /* --- 미니게임 섹션 --- */
-        .game-section {
-            max-width: 800px;
-            margin: 0 auto 4rem auto;
-            padding: 1.5rem;
-            background: linear-gradient(180deg, rgba(45, 35, 39, 0.6) 0%, rgba(26, 22, 26, 0.9) 100%);
-            border: 1px solid rgba(217, 160, 54, 0.3);
-            border-radius: 16px;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
-            text-align: center;
-        }
-
-        .game-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-            padding: 0 1rem;
-        }
-
-        .game-header h3 { color: var(--gold); font-size: 1.2rem; }
-        .score-board { font-size: 1.2rem; font-weight: bold; }
-
-        #gameBoard {
-            width: 100%;
-            height: 180px;
-            background-color: #110e11;
-            border-bottom: 4px solid var(--gold);
-            position: relative;
-            overflow: hidden;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        #player {
-            width: 40px;
-            height: 40px;
-            position: absolute;
-            bottom: 0;
-            left: 50px;
-            font-size: 35px;
-            line-height: 40px;
-            z-index: 2;
-        }
-
-        .jump { animation: jumpAnim 0.6s cubic-bezier(0.1, 0.8, 0.2, 1) forwards; }
-        @keyframes jumpAnim {
-            0% { bottom: 0; }
-            50% { bottom: 110px; }
-            100% { bottom: 0; }
-        }
-
-        #obstacle {
-            width: 40px;
-            height: 40px;
-            position: absolute;
-            bottom: 0;
-            right: -50px;
-            font-size: 35px;
-            line-height: 40px;
-            z-index: 1;
-        }
-
-        .move-obstacle { animation: moveAnim 1.5s infinite linear; }
-        @keyframes moveAnim {
-            0% { right: -50px; }
-            100% { right: 100%; }
-        }
-
-        .game-instruction {
-            margin-top: 1rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        #startGameBtn {
-            background: transparent;
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            padding: 0.5rem 1.5rem;
-            border-radius: 20px;
-            cursor: pointer;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 15px;
+            margin: 0 5px;
             transition: 0.3s;
-            margin-top: 10px;
         }
 
-        #startGameBtn:hover { background: var(--gold); color: var(--bg-main); }
+        .nav-links a:hover {
+            color: var(--neon-green);
+            text-shadow: 0 0 8px var(--neon-green);
+        }
 
-        /* --- 특징 카드 --- */
-        .features {
+        .player-info {
+            color: #888;
+            font-size: 18px;
+            border: 2px dashed #555;
+            padding: 10px;
             display: flex;
-            justify-content: center;
-            gap: 2rem;
-            padding: 3rem 5%;
-            max-width: 1200px;
-            margin: 0 auto;
+            align-items: center;
+            gap: 15px;
         }
 
-        .card {
-            background-color: rgba(45, 35, 39, 0.5);
-            backdrop-filter: blur(5px);
-            padding: 2.5rem 2rem;
-            border-radius: 12px;
-            flex: 1;
+        .point-display {
+            color: var(--neon-green);
+            font-weight: bold;
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+
+        /* 메인 배너 및 슬로건 */
+        .main-banner-container {
+            max-width: 1000px;
+            margin: 40px auto 20px auto;
             text-align: center;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
         }
 
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent-dark);
-            background-color: rgba(45, 35, 39, 0.8);
+        .main-banner-img {
+            width: 100%;
+            max-width: 800px;
+            border: 4px solid var(--neon-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 234, 0.5);
+            border-radius: 10px;
+            margin-bottom: 30px;
         }
 
-        .card h3 { color: var(--gold); margin-bottom: 1rem; }
-        .card p { color: var(--text-muted); word-break: keep-all; }
+        .main-slogan {
+            font-size: 36px;
+            color: #fff;
+            text-shadow: 0 0 15px var(--neon-blue), 0 0 30px var(--neon-blue);
+            line-height: 1.5;
+            letter-spacing: 2px;
+        }
 
-        /* --- 모달 관련 CSS --- */
-        .modal {
-            display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; 
-            background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+        /* 공통 섹션 */
+        .section-container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 30px;
+            border: 4px solid var(--neon-blue);
+            background: var(--panel-bg);
+            position: relative;
+            box-shadow: 10px 10px 0px rgba(0, 243, 255, 0.2);
+        }
+
+        .section-title {
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            background: var(--bg-color);
+            padding: 0 15px;
+            color: var(--neon-green);
+            font-size: 24px;
+            border: 2px solid var(--neon-green);
+        }
+
+        /* 테마존 버튼 */
+        .zone-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .zone-card {
+            border: 2px solid #555;
+            padding: 30px 20px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .zone-card:hover {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 15px var(--neon-pink);
+            transform: scale(1.02);
+        }
+
+        .zone-card h3 {
+            color: var(--neon-pink);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* 굿즈 샵 */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .shop-item {
+            border: 1px solid var(--neon-blue);
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .buy-btn {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: transparent;
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            cursor: pointer;
+        }
+        .buy-btn:hover { background: var(--neon-green); color: #000; }
+
+        /* 모달 (팝업창) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
         }
 
         .modal-content {
-            background-image: linear-gradient(180deg, var(--bg-main), var(--bg-sub));
-            margin: 5% auto; padding: 3rem 2.5rem; border: 1px solid var(--accent-dark);
-            border-radius: 16px; width: 90%; max-width: 700px; position: relative;
-            box-shadow: 0 10px 50px rgba(255, 51, 102, 0.2); animation: fadeIn 0.3s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
+            background: var(--bg-color);
+            border: 4px solid var(--neon-blue);
+            width: 85%;
+            max-width: 900px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.5);
         }
 
         .close-btn {
-            position: absolute; top: 20px; right: 25px; color: var(--text-muted);
-            font-size: 32px; font-weight: bold; cursor: pointer; transition: color 0.3s ease;
-        }
-        .close-btn:hover { color: var(--accent); }
-        .modal-content h2 { text-align: center; margin-bottom: 2rem; font-size: 1.8rem; text-shadow: 0 0 8px rgba(255,51,102,0.4); }
-        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 2rem; }
-
-        .menu-item {
-            background-color: rgba(255,255,255,0.03); border: 2px solid rgba(255, 255, 255, 0.05);
-            border-radius: 12px; padding: 1.5rem; cursor: pointer; transition: all 0.2s; user-select: none;
-        }
-        .menu-item:hover { border-color: var(--accent-dark); transform: translateY(-3px); background-color: rgba(255,255,255,0.05); }
-        .menu-item:active { transform: scale(0.96); }
-
-        .menu-item.selected {
-            border-color: var(--accent); background-color: rgba(255, 51, 102, 0.1);
-            box-shadow: inset 0 0 20px rgba(255, 51, 102, 0.15); transform: scale(0.98);
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            color: var(--neon-pink);
+            cursor: pointer;
         }
 
-        .menu-item h4 { color: var(--gold); margin-bottom: 0.5rem; font-size: 1.2rem; }
-        .menu-item p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.4; }
-
-        footer {
-            background-color: rgba(0,0,0,0.5); text-align: center; padding: 3rem 5%;
-            border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: 2rem;
+        .game-rule-warning {
+            color: var(--neon-orange);
+            border: 2px dashed var(--neon-orange);
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 18px;
+            background: rgba(255, 157, 0, 0.1);
+            animation: blink 2s infinite;
         }
 
-        @media (max-width: 768px) {
-            header { flex-direction: column; gap: 1rem; text-align: center; }
-            .hero h1 { font-size: 1.8rem; }
-            .farm-grid { flex-direction: column; }
-            .features { flex-direction: column; padding: 3rem 5%; }
-            .menu-grid { grid-template-columns: 1fr; }
-            .modal-content { margin: 10% auto; padding: 2rem 1.5rem; }
+        .game-list { margin-top: 20px; }
+
+        .game-item {
+            border: 1px solid #555;
+            margin-bottom: 20px;
+            padding: 20px;
+        }
+
+        .game-item h3 {
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+            font-size: 24px;
+            border-bottom: 1px solid #555;
+            padding-bottom: 5px;
+        }
+
+        .challenge-row {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .quest-info { flex: 2; }
+        .reward-info { flex: 1.5; text-align: right; color:#fff; }
+        .point-reward { 
+            flex: 0.5; 
+            text-align: right; 
+            color: var(--neon-green); 
+            font-weight: bold;
+        }
+
+        .diff-hard { color: var(--neon-pink); }
+        .diff-normal { color: var(--neon-blue); }
+        .diff-easy { color: #aaa; }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* 이벤트 구역 특수 스타일 */
+        .event-card {
+            border-color: var(--neon-orange) !important;
+        }
+        .event-card h3 {
+            color: var(--neon-orange) !important;
+            text-shadow: 0 0 8px var(--neon-orange);
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <img src="image_6a0bea.png" alt="알딸딸 로고" class="logo-img">
-    </header>
+    <nav>
+        <div class="logo">LOOT ARCADE</div>
+        <div class="nav-links">
+            <a href="#zones">[EXPLORE_ZONES.exe]</a>
+            <a href="#shop">[굿즈 샵]</a>
+            <a href="#events">[이벤트]</a>
+        </div>
+        <div class="player-info">
+            <span class="point-display">[ 보유 PT: 0 ]</span>
+            <span>|</span>
+            <span>접속자 : Null</span>
+        </div>
+    </nav>
 
-    <main>
-        <section class="hero">
-            <h1>진한 버건디 빛 오크통에 담긴<br><span>논산 설향 딸기</span>의 매혹</h1>
-            <p>짙은 우드톤의 아늑한 바 라운지에서 대를 이어온 명인과 함께 나만의 핑크빛 수제 전통주를 빚어냅니다. 인공 색소 없이 신선한 과즙으로 가득 채운 몽환적인 취기를 지금 경험해 보세요.</p>
-            <button class="cta-btn" id="orderBtn">지금 주문하기</button>
-        </section>
+    <div class="main-banner-container">
+        <img src="image_1.png" alt="Loot Arcade Main Visual" class="main-banner-img">
+        <h2 class="main-slogan">"일상을 로그아웃하여, 전리품을 획득하라"</h2>
+    </div>
 
-        <section class="farm-gallery">
-            <h2>논산 딸기 농장 투어 예약</h2>
-            <div class="farm-grid">
-                
-                <div class="farm-card">
-                    <h3>연산 딸기 농장</h3>
-                    <p><strong>📍 주소:</strong> 충남 논산시 연산면</p>
-                    <p><strong>🏷️ 유형:</strong> 체험 + 직판</p>
-                    <p><strong>🕒 시간:</strong> 주말 09:00~17:00</p>
-                    <button class="book-btn" data-farm="연산 딸기 농장">예약하기</button>
-                </div>
-
-                <div class="farm-card">
-                    <h3>부적 딸기 농장</h3>
-                    <p><strong>📍 주소:</strong> 충남 논산시 부적면</p>
-                    <p><strong>🏷️ 유형:</strong> 직판 전용</p>
-                    <p><strong>🕒 시간:</strong> 평일 10:00~18:00</p>
-                    <button class="book-btn" data-farm="부적 딸기 농장">예약하기</button>
-                </div>
-
-                <div class="farm-card">
-                    <h3>도심 체험장</h3>
-                    <p><strong>📍 주소:</strong> 충남 논산시 시내</p>
-                    <p><strong>🏷️ 유형:</strong> 카페 + 체험</p>
-                    <p><strong>🕒 시간:</strong> 매일 11:00~20:00</p>
-                    <button class="book-btn" data-farm="도심 체험장">예약하기</button>
-                </div>
-
+    <section class="section-container" id="zones">
+        <h2 class="section-title">▶ EXPLORE_ZONES.exe</h2>
+        <p style="margin-top:10px; color:#aaa;">원하는 세계관을 클릭하여 퀘스트와 획득 가능한 전리품을 확인하십시오.</p>
+        <div class="zone-grid">
+            <div class="zone-card" onclick="openZone('dungeon')">
+                <h3>[ 던전 탐험 구역 ]</h3>
+                <p>로스트아크, 메이플스토리</p>
             </div>
-        </section>
+            <div class="zone-card" onclick="openZone('minecraft')">
+                <h3>[ 마인크래프트 구역 ]</h3>
+                <p>마인크래프트</p>
+            </div>
+            <div class="zone-card" onclick="openZone('rhythm')">
+                <h3>[ 픽셀 아케이드 구역 ]</h3>
+                <p>DJMAX, EZ2ON, 태고의 달인</p>
+            </div>
+            <div class="zone-card" onclick="openZone('portal')">
+                <h3>[ 차원 포탈 구역 ]</h3>
+                <p>포탈 2, 탤로스 법칙</p>
+            </div>
+        </div>
+    </section>
 
-        <section class="game-section">
-            <div class="game-header">
-                <h3>🍓 알딸딸 미니게임</h3>
-                <div class="score-board">SCORE: <span id="scoreDisplay">0</span></div>
+    <section class="section-container" id="shop">
+        <h2 class="section-title">▶ GENERAL_STORE.shop</h2>
+        <p style="margin-top:10px; color:#aaa;">게임을 플레이하고 얻은 포인트(PT)로 확정 구매할 수 있는 상점입니다.</p>
+        <div class="shop-grid">
+            <div class="shop-item">
+                <h4>포션 에너지 드링크</h4>
+                <p style="color:var(--neon-green); margin:10px 0;">300 PT</p>
+                <button class="buy-btn">구매하기</button>
             </div>
-            <div id="gameBoard">
-                <div id="player">🍓</div>
-                <div id="obstacle">🍾</div>
+            <div class="shop-item">
+                <h4>랜덤 픽셀 뱃지</h4>
+                <p style="color:var(--neon-green); margin:10px 0;">500 PT</p>
+                <button class="buy-btn">구매하기</button>
             </div>
-            <div class="game-instruction">
-                <p>스페이스바를 누르거나 게임 화면을 클릭하여 다가오는 술병을 피하세요!</p>
-                <button id="startGameBtn">게임 시작</button>
+            <div class="shop-item">
+                <h4>아케이드 로고 티셔츠</h4>
+                <p style="color:var(--neon-green); margin:10px 0;">2,500 PT</p>
+                <button class="buy-btn">구매하기</button>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section class="features">
-            <div class="card">
-                <h3>신선 산지직송</h3>
-                <p>청정 논산 농장에서 정성껏 수확한 딸기를 가장 신선한 상태로 바로 담아냅니다.</p>
+    <section class="section-container" id="events">
+        <h2 class="section-title">▶ CURRENT_EVENTS.log</h2>
+        <p style="margin-top:10px; color:#aaa;">현재 진행 중인 한정 이벤트를 확인하고 보상을 극대화하십시오.</p>
+        <div class="zone-grid">
+            <div class="zone-card event-card">
+                <h3>[ 🚀 오픈 기념 더블 포인트 ]</h3>
+                <p style="margin-top: 10px;">모든 퀘스트 완료 시<br>기본 지급 포인트(PT) 2배 적용!</p>
+                <p style="color:#777; margin-top:5px; font-size:14px;">(기간: ~6월 15일까지)</p>
             </div>
-            <div class="card">
-                <h3>최고 품질 설향</h3>
-                <p>풍부한 과즙과 완벽한 새콤달콤 밸런스를 자랑하는 엄선된 설향 품종만 사용합니다.</p>
+            <div class="zone-card event-card">
+                <h3>[ 💎 주말 한정 핫타임 ]</h3>
+                <p style="margin-top: 10px;">주말 18:00 ~ 22:00 접속 시<br>SSR 등급 희귀 굿즈 드롭률 30% 증가</p>
+                <p style="color:#777; margin-top:5px; font-size:14px;">(매주 토/일 진행)</p>
             </div>
-            <div class="card">
-                <h3>논산 1위 생산지</h3>
-                <p>50년의 재배 노하우가 깃든 전국 최고의 딸기 주산지, 논산의 자부심을 담았습니다.</p>
-            </div>
-        </section>
-    </main>
+        </div>
+    </section>
 
-    <div id="menuModal" class="modal">
+    <div class="modal-overlay" id="zoneModal">
         <div class="modal-content">
-            <span class="close-btn" id="closeBtn">&times;</span>
-            <h2>알딸딸 메뉴</h2>
-            <div class="menu-grid">
-                <div class="menu-item">
-                    <h4>팁시 스트로베리 위스키</h4>
-                    <p>논산 딸기의 짙은 풍미를 머금은 오크 숙성 시그니처 위스키 (Shot/Bottle)</p>
-                </div>
-                <div class="menu-item">
-                    <h4>네온 플러시 하이볼</h4>
-                    <p>상큼한 딸기청과 탄산이 어우러진 가볍고 트렌디한 하이볼</p>
-                </div>
-                <div class="menu-item">
-                    <h4>딸기 크림치즈 카나페</h4>
-                    <p>위스키와 환상적인 페어링을 자랑하는 달콤 고소한 핑거푸드</p>
-                </div>
-                <div class="menu-item">
-                    <h4>다크 초콜릿 퐁듀</h4>
-                    <p>신선한 논산 딸기를 진한 마호가니빛 다크 초콜릿에 찍어 먹는 디저트</p>
-                </div>
+            <span class="close-btn" onclick="closeModal()">×</span>
+            <h2 id="modalTitle" style="color:var(--neon-pink); text-align:center; font-size:32px;">구역 이름</h2>
+            
+            <div class="game-rule-warning">
+                ⚠ [SYSTEM] 도전과제 난이도가 높을수록 더 희귀한(SSR) 굿즈가 드롭되며, 높은 포인트를 획득합니다!
             </div>
-            <button class="cta-btn" id="confirmOrderBtn" style="width: 100%;">선택 완료</button>
+
+            <div id="modalGames" class="game-list">
+                </div>
         </div>
     </div>
 
-    <footer>
-        <img src="image_6a0bea.png" alt="알딸딸 로고" style="height: 40px; margin-bottom: 10px; opacity: 0.7;">
-        <p>010 1234 7890</p>
-    </footer>
-
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            // --- 예약 버튼 클릭 로직 ---
-            const bookButtons = document.querySelectorAll('.book-btn');
-            bookButtons.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const farmName = this.getAttribute('data-farm');
-                    alert(`도니소스나초박정빈님, [${farmName}] 예약 페이지로 이동합니다! 🍓`);
-                });
-            });
-
-            // --- 주문 모달 로직 ---
-            const orderBtn = document.getElementById('orderBtn');
-            const modal = document.getElementById('menuModal');
-            const closeBtn = document.getElementById('closeBtn');
-            const menuItems = document.querySelectorAll('.menu-item');
-            const confirmOrderBtn = document.getElementById('confirmOrderBtn');
-
-            orderBtn.addEventListener('click', () => modal.style.display = 'block');
-            closeBtn.addEventListener('click', () => modal.style.display = 'none');
-            window.addEventListener('click', (e) => {
-                if (e.target === modal) modal.style.display = 'none';
-            });
-
-            menuItems.forEach(item => {
-                item.addEventListener('click', function() {
-                    this.classList.toggle('selected');
-                });
-            });
-
-            confirmOrderBtn.addEventListener('click', () => {
-                const selectedItems = document.querySelectorAll('.menu-item.selected');
-                if (selectedItems.length > 0) {
-                    alert(`도니소스나초박정빈님, 탁월한 선택입니다! 🍓\n총 ${selectedItems.length}개의 메뉴가 곧 준비됩니다.`);
-                    modal.style.display = 'none';
-                    menuItems.forEach(i => i.classList.remove('selected'));
-                } else {
-                    alert('원하시는 메뉴를 먼저 클릭해서 선택해 주세요!');
-                }
-            });
-
-            // --- 미니게임 로직 ---
-            const gameBoard = document.getElementById('gameBoard');
-            const player = document.getElementById('player');
-            const obstacle = document.getElementById('obstacle');
-            const scoreDisplay = document.getElementById('scoreDisplay');
-            const startGameBtn = document.getElementById('startGameBtn');
-
-            let isJumping = false;
-            let gameInterval;
-            let score = 0;
-            let gameActive = false;
-
-            function jump() {
-                if (!gameActive || isJumping) return;
-                isJumping = true;
-                player.classList.add('jump');
-                
-                setTimeout(() => {
-                    player.classList.remove('jump');
-                    isJumping = false;
-                }, 600);
-            }
-
-            function startGame() {
-                if (gameActive) return;
-                gameActive = true;
-                score = 0;
-                scoreDisplay.innerText = score;
-                startGameBtn.innerText = "게임 진행 중...";
-                startGameBtn.disabled = true;
-                
-                obstacle.classList.remove('move-obstacle');
-                void obstacle.offsetWidth; 
-                obstacle.classList.add('move-obstacle');
-
-                gameInterval = setInterval(() => {
-                    const playerRect = player.getBoundingClientRect();
-                    const obstacleRect = obstacle.getBoundingClientRect();
-                    
-                    if (
-                        obstacleRect.left < playerRect.right - 10 &&
-                        obstacleRect.right > playerRect.left + 10 &&
-                        obstacleRect.top < playerRect.bottom &&
-                        obstacleRect.bottom > playerRect.top + 10
-                    ) {
-                        clearInterval(gameInterval);
-                        obstacle.classList.remove('move-obstacle');
-                        gameActive = false;
-                        startGameBtn.innerText = "다시 하기";
-                        startGameBtn.disabled = false;
-                        alert(`도니소스나초박정빈님, 벌써 취하셨나요! 🍾\n최종 점수: ${Math.floor(score / 10)}점`);
-                    } else {
-                        score++;
-                        scoreDisplay.innerText = Math.floor(score / 10);
+        // 구역별 게임, 도전과제, 보상 및 획득 포인트 데이터베이스
+        const zoneData = {
+            dungeon: {
+                title: "던전 탐험 구역",
+                games: [
+                    {
+                        name: "🎮 로스트아크",
+                        quests: [
+                            { diff: "HARD", desc: "군단장 레이드 헬 난이도 노데스 클리어", reward: "★★★ SSR 황금 모코코 무드등", pt: "+5,000 PT" },
+                            { diff: "NORMAL", desc: "가디언 토벌 3분 내 클리어", reward: "★★ SR 에스더 무기 키링", pt: "+1,500 PT" },
+                            { diff: "EASY", desc: "카오스 던전 1회 클리어", reward: "★ R 로스트아크 스티커 팩", pt: "+300 PT" }
+                        ]
+                    },
+                    {
+                        name: "🎮 메이플스토리",
+                        quests: [
+                            { diff: "HARD", desc: "검은 마법사 1인 격파 달성", reward: "★★★ SSR 1:1 핑크빈 대형 쿠션", pt: "+5,000 PT" },
+                            { diff: "NORMAL", desc: "인내의 숲 1단계 클리어", reward: "★★ SR 직업별 심볼 금속 뱃지", pt: "+1,200 PT" },
+                            { diff: "EASY", desc: "엘리트 몬스터 3마리 사냥", reward: "★ R 슬라임 마우스패드", pt: "+250 PT" }
+                        ]
                     }
-                }, 10);
+                ]
+            },
+            minecraft: {
+                title: "마인크래프트 구역",
+                games: [
+                    {
+                        name: "⛏️ 마인크래프트 (Minecraft)",
+                        quests: [
+                            { diff: "HARD", desc: "엔더 드래곤 맨손 토벌 (RTA 챌린지)", reward: "★★★ SSR 다이아몬드 곡괭이 1:1 레플리카", pt: "+4,500 PT" },
+                            { diff: "NORMAL", desc: "미니게임: 5분 안에 다이아몬드 캐기", reward: "★★ SR 크리퍼 폭발 알람시계", pt: "+1,000 PT" },
+                            { diff: "EASY", desc: "제작대에서 나무 곡괭이 1개 만들기", reward: "★ R 마인크래프트 흙블록 지우개", pt: "+200 PT" }
+                        ]
+                    }
+                ]
+            },
+            rhythm: {
+                title: "픽셀 아케이드 구역",
+                games: [
+                    {
+                        name: "🎧 DJMAX RESPECT V",
+                        quests: [
+                            { diff: "HARD", desc: "15레벨 곡 100% PERFECT PLAY", reward: "★★★ SSR 클리어 패스 한정판 아크릴 디오라마", pt: "+6,000 PT" },
+                            { diff: "NORMAL", desc: "MAX COMBO 달성 (난이도 무관)", reward: "★★ SR 엘 클리어 키캡 세트", pt: "+1,800 PT" }
+                        ]
+                    },
+                    {
+                        name: "🎹 EZ2ON REBOOT : R",
+                        quests: [
+                            { diff: "HARD", desc: "SHD 패턴 ALL COOL 달성", reward: "★★★ SSR 턴테이블 모티브 블루투스 스피커", pt: "+5,500 PT" },
+                            { diff: "NORMAL", desc: "어떤 곡이든 랭크 S 달성", reward: "★★ SR 게임 테마 포스터", pt: "+1,500 PT" }
+                        ]
+                    },
+                    {
+                        name: "🥁 태고의 달인",
+                        quests: [
+                            { diff: "HARD", desc: "오니 난이도 풀콤보 달성", reward: "★★★ SSR 동이&딱이 초대형 인형", pt: "+4,000 PT" },
+                            { diff: "EASY", desc: "미니게임 가볍게 1곡 클리어", reward: "★ R 북채 모양 젓가락", pt: "+300 PT" }
+                        ]
+                    }
+                ]
+            },
+            portal: {
+                title: "차원 포탈 구역",
+                games: [
+                    {
+                        name: "🌀 포탈 2 (Portal 2)",
+                        quests: [
+                            { diff: "HARD", desc: "최소 포탈 챌린지 기록 갱신", reward: "★★★ SSR 1:1 포탈건 레플리카 (조명 효과)", pt: "+5,000 PT" },
+                            { diff: "NORMAL", desc: "협동 모드 테스트실 1구역 클리어", reward: "★★ SR 동행 큐브 텀블러", pt: "+1,500 PT" },
+                            { diff: "EASY", desc: "테스트실에서 케이크 찾기", reward: "★ R 애퍼처 사이언스 머그컵", pt: "+400 PT" }
+                        ]
+                    },
+                    {
+                        name: "🧩 탤로스 법칙 (The Talos Principle)",
+                        quests: [
+                            { diff: "HARD", desc: "숨겨진 별 퍼즐 단독 해결", reward: "★★★ SSR 테트리스 시질(Sigil) 네온 조명", pt: "+4,500 PT" },
+                            { diff: "NORMAL", desc: "기본 퍼즐 3개 연속 클리어", reward: "★★ SR 고양이 홀로그램 책갈피", pt: "+1,200 PT" }
+                        ]
+                    }
+                ]
             }
+        };
 
-            document.addEventListener('keydown', (e) => {
-                if (e.code === 'Space') {
-                    if(e.target === document.body) e.preventDefault(); 
-                    jump();
-                }
+        const modal = document.getElementById('zoneModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalGames = document.getElementById('modalGames');
+
+        function openZone(zoneId) {
+            const data = zoneData[zoneId];
+            modalTitle.innerText = data.title;
+            
+            let htmlContent = '';
+            
+            data.games.forEach(game => {
+                htmlContent += `<div class="game-item">
+                    <h3>${game.name}</h3>`;
+                
+                game.quests.forEach(quest => {
+                    let diffClass = '';
+                    if(quest.diff === 'HARD') diffClass = 'diff-hard';
+                    else if(quest.diff === 'NORMAL') diffClass = 'diff-normal';
+                    else diffClass = 'diff-easy';
+
+                    htmlContent += `
+                    <div class="challenge-row">
+                        <div class="quest-info">
+                            <strong class="${diffClass}">[${quest.diff}]</strong> ${quest.desc}
+                        </div>
+                        <div class="reward-info">
+                            ${quest.reward}
+                        </div>
+                        <div class="point-reward">
+                            ${quest.pt}
+                        </div>
+                    </div>`;
+                });
+                
+                htmlContent += `</div>`;
             });
 
-            gameBoard.addEventListener('mousedown', jump);
-            gameBoard.addEventListener('touchstart', (e) => {
-                if(e.target === gameBoard) e.preventDefault();
-                jump();
-            }, {passive: false});
+            modalGames.innerHTML = htmlContent;
+            modal.style.display = 'flex';
+        }
 
-            startGameBtn.addEventListener('click', startGame);
-        });
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // 모달 바깥 배경 클릭 시 닫기
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
     </script>
 </body>
 </html>
