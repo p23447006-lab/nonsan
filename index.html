@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>알딸딸 | 붉고 달콤한 취향의 시작</title>
+    <style>
+        :root {
+            --bg-main: #1A161A;
+            --bg-sub: #2D2327;
+            --text-main: #F2F2F2;
+            --text-muted: #B3B3B3;
+            --accent: #FF3366; /* 붉은 포인트 컬러 */
+            --accent-dark: #8C0327;
+            --gold: #D9A036;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 15%, #3B2A45 0%, var(--bg-main) 50%, #0c0a0c 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: rgba(26, 22, 26, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(217, 160, 54, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-img {
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 6rem 5%;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            line-height: 1.4;
+        }
+
+        .hero h1 span { color: var(--accent); }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            word-break: keep-all;
+            line-height: 1.8;
+            background-color: rgba(26, 22, 26, 0.7);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cta-btn {
+            background-color: var(--accent-dark);
+            color: #fff;
+            border: 1px solid var(--accent);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(140, 3, 39, 0.6);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent);
+            box-shadow: 0 4px 25px rgba(255, 51, 102, 0.8);
+            transform: translateY(-2px);
+        }
+
+        /* --- 논산 딸기 농장 카드 갤러리 섹션 --- */
+        .farm-gallery {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .farm-gallery > h2 {
+            font-size: 2rem;
+            color: var(--text-main);
+            margin-bottom: 2.5rem;
+            text-shadow: 0 0 10px rgba(255, 51, 102, 0.4);
+        }
+
+        .farm-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .farm-card {
+            background-color: #ffffff; /* 요청한 흰색 카드 */
+            color: #1a161a; /* 어두운 텍스트로 가독성 확보 */
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6); /* 그림자 효과 */
+            border: 2px solid transparent; /* 기본 테두리 투명 */
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .farm-card:hover {
+            border-color: #ff0000; /* 호버 시 테두리 빨강 강조 */
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.2);
+        }
+
+        .farm-card h3 {
+            color: var(--accent-dark);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid rgba(140, 3, 39, 0.2);
+            padding-bottom: 0.8rem;
+        }
+
+        .farm-card p {
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+            color: #333;
+        }
+
+        .farm-card strong {
+            color: #000;
+        }
+
+        .book-btn {
+            margin-top: 1.5rem;
+            width: 100%;
+            background-color: var(--bg-sub);
+            color: var(--text-main);
+            border: 1px solid var(--bg-sub);
+            padding: 0.8rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .farm-card:hover .book-btn {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        /* --- 미니게임 섹션 --- */
+        .game-section {
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+            padding: 1.5rem;
+            background: linear-gradient(180deg, rgba(45, 35, 39, 0.6) 0%, rgba(26, 22, 26, 0.9) 100%);
+            border: 1px solid rgba(217, 160, 54, 0.3);
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+        }
+
+        .game-header h3 { color: var(--gold); font-size: 1.2rem; }
+        .score-board { font-size: 1.2rem; font-weight: bold; }
+
+        #gameBoard {
+            width: 100%;
+            height: 180px;
+            background-color: #110e11;
+            border-bottom: 4px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #player {
+            width: 40px;
+            height: 40px;
+            position: absolute;
+            bottom: 0;
+            left: 50px;
+            font-size: 35px;
+            line-height: 40px;
+            z-index: 2;
+        }
+
+        .jump { animation: jumpAnim 0.6s cubic-bezier(0.1, 0.8, 0.2, 1) forwards; }
+        @keyframes jumpAnim {
+            0% { bottom: 0; }
+            50% { bottom: 110px; }
+            100% { bottom: 0; }
+        }
+
+        #obstacle {
+            width: 40px;
+            height: 40px;
+            position: absolute;
+            bottom: 0;
+            right: -50px;
+            font-size: 35px;
+            line-height: 40px;
+            z-index: 1;
+        }
+
+        .move-obstacle { animation: moveAnim 1.5s infinite linear; }
+        @keyframes moveAnim {
+            0% { right: -50px; }
+            100% { right: 100%; }
+        }
+
+        .game-instruction {
+            margin-top: 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        #startGameBtn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        #startGameBtn:hover { background: var(--gold); color: var(--bg-main); }
+
+        /* --- 특징 카드 --- */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 3rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: rgba(45, 35, 39, 0.5);
+            backdrop-filter: blur(5px);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            flex: 1;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-dark);
+            background-color: rgba(45, 35, 39, 0.8);
+        }
+
+        .card h3 { color: var(--gold); margin-bottom: 1rem; }
+        .card p { color: var(--text-muted); word-break: keep-all; }
+
+        /* --- 모달 관련 CSS --- */
+        .modal {
+            display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; 
+            background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background-image: linear-gradient(180deg, var(--bg-main), var(--bg-sub));
+            margin: 5% auto; padding: 3rem 2.5rem; border: 1px solid var(--accent-dark);
+            border-radius: 16px; width: 90%; max-width: 700px; position: relative;
+            box-shadow: 0 10px 50px rgba(255, 51, 102, 0.2); animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute; top: 20px; right: 25px; color: var(--text-muted);
+            font-size: 32px; font-weight: bold; cursor: pointer; transition: color 0.3s ease;
+        }
+        .close-btn:hover { color: var(--accent); }
+        .modal-content h2 { text-align: center; margin-bottom: 2rem; font-size: 1.8rem; text-shadow: 0 0 8px rgba(255,51,102,0.4); }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 2rem; }
+
+        .menu-item {
+            background-color: rgba(255,255,255,0.03); border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px; padding: 1.5rem; cursor: pointer; transition: all 0.2s; user-select: none;
+        }
+        .menu-item:hover { border-color: var(--accent-dark); transform: translateY(-3px); background-color: rgba(255,255,255,0.05); }
+        .menu-item:active { transform: scale(0.96); }
+
+        .menu-item.selected {
+            border-color: var(--accent); background-color: rgba(255, 51, 102, 0.1);
+            box-shadow: inset 0 0 20px rgba(255, 51, 102, 0.15); transform: scale(0.98);
+        }
+
+        .menu-item h4 { color: var(--gold); margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .menu-item p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.4; }
+
+        footer {
+            background-color: rgba(0,0,0,0.5); text-align: center; padding: 3rem 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 1rem; text-align: center; }
+            .hero h1 { font-size: 1.8rem; }
+            .farm-grid { flex-direction: column; }
+            .features { flex-direction: column; padding: 3rem 5%; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .modal-content { margin: 10% auto; padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="image_6a0bea.png" alt="알딸딸 로고" class="logo-img">
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>진한 버건디 빛 오크통에 담긴<br><span>논산 설향 딸기</span>의 매혹</h1>
+            <p>짙은 우드톤의 아늑한 바 라운지에서 대를 이어온 명인과 함께 나만의 핑크빛 수제 전통주를 빚어냅니다. 인공 색소 없이 신선한 과즙으로 가득 채운 몽환적인 취기를 지금 경험해 보세요.</p>
+            <button class="cta-btn" id="orderBtn">지금 주문하기</button>
+        </section>
+
+        <section class="farm-gallery">
+            <h2>논산 딸기 농장 투어 예약</h2>
+            <div class="farm-grid">
+                
+                <div class="farm-card">
+                    <h3>연산 딸기 농장</h3>
+                    <p><strong>📍 주소:</strong> 충남 논산시 연산면</p>
+                    <p><strong>🏷️ 유형:</strong> 체험 + 직판</p>
+                    <p><strong>🕒 시간:</strong> 주말 09:00~17:00</p>
+                    <button class="book-btn" data-farm="연산 딸기 농장">예약하기</button>
+                </div>
+
+                <div class="farm-card">
+                    <h3>부적 딸기 농장</h3>
+                    <p><strong>📍 주소:</strong> 충남 논산시 부적면</p>
+                    <p><strong>🏷️ 유형:</strong> 직판 전용</p>
+                    <p><strong>🕒 시간:</strong> 평일 10:00~18:00</p>
+                    <button class="book-btn" data-farm="부적 딸기 농장">예약하기</button>
+                </div>
+
+                <div class="farm-card">
+                    <h3>도심 체험장</h3>
+                    <p><strong>📍 주소:</strong> 충남 논산시 시내</p>
+                    <p><strong>🏷️ 유형:</strong> 카페 + 체험</p>
+                    <p><strong>🕒 시간:</strong> 매일 11:00~20:00</p>
+                    <button class="book-btn" data-farm="도심 체험장">예약하기</button>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="game-section">
+            <div class="game-header">
+                <h3>🍓 알딸딸 미니게임</h3>
+                <div class="score-board">SCORE: <span id="scoreDisplay">0</span></div>
+            </div>
+            <div id="gameBoard">
+                <div id="player">🍓</div>
+                <div id="obstacle">🍾</div>
+            </div>
+            <div class="game-instruction">
+                <p>스페이스바를 누르거나 게임 화면을 클릭하여 다가오는 술병을 피하세요!</p>
+                <button id="startGameBtn">게임 시작</button>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="card">
+                <h3>신선 산지직송</h3>
+                <p>청정 논산 농장에서 정성껏 수확한 딸기를 가장 신선한 상태로 바로 담아냅니다.</p>
+            </div>
+            <div class="card">
+                <h3>최고 품질 설향</h3>
+                <p>풍부한 과즙과 완벽한 새콤달콤 밸런스를 자랑하는 엄선된 설향 품종만 사용합니다.</p>
+            </div>
+            <div class="card">
+                <h3>논산 1위 생산지</h3>
+                <p>50년의 재배 노하우가 깃든 전국 최고의 딸기 주산지, 논산의 자부심을 담았습니다.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="menuModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeBtn">&times;</span>
+            <h2>알딸딸 메뉴</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h4>팁시 스트로베리 위스키</h4>
+                    <p>논산 딸기의 짙은 풍미를 머금은 오크 숙성 시그니처 위스키 (Shot/Bottle)</p>
+                </div>
+                <div class="menu-item">
+                    <h4>네온 플러시 하이볼</h4>
+                    <p>상큼한 딸기청과 탄산이 어우러진 가볍고 트렌디한 하이볼</p>
+                </div>
+                <div class="menu-item">
+                    <h4>딸기 크림치즈 카나페</h4>
+                    <p>위스키와 환상적인 페어링을 자랑하는 달콤 고소한 핑거푸드</p>
+                </div>
+                <div class="menu-item">
+                    <h4>다크 초콜릿 퐁듀</h4>
+                    <p>신선한 논산 딸기를 진한 마호가니빛 다크 초콜릿에 찍어 먹는 디저트</p>
+                </div>
+            </div>
+            <button class="cta-btn" id="confirmOrderBtn" style="width: 100%;">선택 완료</button>
+        </div>
+    </div>
+
+    <footer>
+        <img src="image_6a0bea.png" alt="알딸딸 로고" style="height: 40px; margin-bottom: 10px; opacity: 0.7;">
+        <p>010 1234 7890</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 예약 버튼 클릭 로직 ---
+            const bookButtons = document.querySelectorAll('.book-btn');
+            bookButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const farmName = this.getAttribute('data-farm');
+                    alert(`도니소스나초박정빈님, [${farmName}] 예약 페이지로 이동합니다! 🍓`);
+                });
+            });
+
+            // --- 주문 모달 로직 ---
+            const orderBtn = document.getElementById('orderBtn');
+            const modal = document.getElementById('menuModal');
+            const closeBtn = document.getElementById('closeBtn');
+            const menuItems = document.querySelectorAll('.menu-item');
+            const confirmOrderBtn = document.getElementById('confirmOrderBtn');
+
+            orderBtn.addEventListener('click', () => modal.style.display = 'block');
+            closeBtn.addEventListener('click', () => modal.style.display = 'none');
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) modal.style.display = 'none';
+            });
+
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                });
+            });
+
+            confirmOrderBtn.addEventListener('click', () => {
+                const selectedItems = document.querySelectorAll('.menu-item.selected');
+                if (selectedItems.length > 0) {
+                    alert(`도니소스나초박정빈님, 탁월한 선택입니다! 🍓\n총 ${selectedItems.length}개의 메뉴가 곧 준비됩니다.`);
+                    modal.style.display = 'none';
+                    menuItems.forEach(i => i.classList.remove('selected'));
+                } else {
+                    alert('원하시는 메뉴를 먼저 클릭해서 선택해 주세요!');
+                }
+            });
+
+            // --- 미니게임 로직 ---
+            const gameBoard = document.getElementById('gameBoard');
+            const player = document.getElementById('player');
+            const obstacle = document.getElementById('obstacle');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const startGameBtn = document.getElementById('startGameBtn');
+
+            let isJumping = false;
+            let gameInterval;
+            let score = 0;
+            let gameActive = false;
+
+            function jump() {
+                if (!gameActive || isJumping) return;
+                isJumping = true;
+                player.classList.add('jump');
+                
+                setTimeout(() => {
+                    player.classList.remove('jump');
+                    isJumping = false;
+                }, 600);
+            }
+
+            function startGame() {
+                if (gameActive) return;
+                gameActive = true;
+                score = 0;
+                scoreDisplay.innerText = score;
+                startGameBtn.innerText = "게임 진행 중...";
+                startGameBtn.disabled = true;
+                
+                obstacle.classList.remove('move-obstacle');
+                void obstacle.offsetWidth; 
+                obstacle.classList.add('move-obstacle');
+
+                gameInterval = setInterval(() => {
+                    const playerRect = player.getBoundingClientRect();
+                    const obstacleRect = obstacle.getBoundingClientRect();
+                    
+                    if (
+                        obstacleRect.left < playerRect.right - 10 &&
+                        obstacleRect.right > playerRect.left + 10 &&
+                        obstacleRect.top < playerRect.bottom &&
+                        obstacleRect.bottom > playerRect.top + 10
+                    ) {
+                        clearInterval(gameInterval);
+                        obstacle.classList.remove('move-obstacle');
+                        gameActive = false;
+                        startGameBtn.innerText = "다시 하기";
+                        startGameBtn.disabled = false;
+                        alert(`도니소스나초박정빈님, 벌써 취하셨나요! 🍾\n최종 점수: ${Math.floor(score / 10)}점`);
+                    } else {
+                        score++;
+                        scoreDisplay.innerText = Math.floor(score / 10);
+                    }
+                }, 10);
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.code === 'Space') {
+                    if(e.target === document.body) e.preventDefault(); 
+                    jump();
+                }
+            });
+
+            gameBoard.addEventListener('mousedown', jump);
+            gameBoard.addEventListener('touchstart', (e) => {
+                if(e.target === gameBoard) e.preventDefault();
+                jump();
+            }, {passive: false});
+
+            startGameBtn.addEventListener('click', startGame);
+        });
+    </script>
+</body>
+</html>
